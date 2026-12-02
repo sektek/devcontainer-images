@@ -1,6 +1,7 @@
 ARG VARIANT=resolute
 ARG NODE_VERSION=24
 ARG PYTHON_VERSION=3
+ARG TOFU_VERSION=1.13-minimal
 
 FROM node:${NODE_VERSION} AS node-stage
 FROM python:${PYTHON_VERSION} AS python-stage
@@ -11,6 +12,7 @@ FROM amazon/aws-cli AS aws-cli
 FROM hashicorp/vault:latest AS vault-cli
 FROM duckdb/duckdb:latest AS duckdb-cli
 FROM ngrok/ngrok:latest AS ngrok
+FROM ghcr.io/opentofu/opentofu:${TOFU_VERSION} AS tofu
 
 FROM buildpack-deps:${VARIANT}
 
@@ -27,6 +29,8 @@ COPY --from=duckdb-cli /duckdb /usr/local/bin/duckdb
 COPY --from=ngrok /bin/ngrok /usr/local/bin/ngrok
 
 COPY --from=python-stage /usr/local /usr/local
+
+COPY --from=tofu /usr/local/bin/tofu /usr/bin/tofu
 
 ARG VARIANT
 ARG USERNAME=dev
@@ -158,6 +162,7 @@ RUN if cat /etc/passwd | grep -e "^ubuntu:" > /dev/null 2>&1; then userdel -f ub
     && npm config -g set prefix ${NPM_GLOBAL} \
     && su ${USERNAME} -c "npm config -g set prefix ${NPM_GLOBAL}" \
     && npm install -g @sektek/gen @sektek/generator-base @sektek/generator-js \
+    && ln -s ${NPM_GLOBAL}/bin/gen /usr/local/bin/gen \
     && npm cache clean --force > /dev/null 2>&1 \
     && echo ${USERNAME} ALL=\(root\) NOPASSWD:ALL > /etc/sudoers.d/$USERNAME \
     && chmod 0440 /etc/sudoers.d/$USERNAME
