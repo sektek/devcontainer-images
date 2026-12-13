@@ -49,6 +49,7 @@ RUN mkdir -p -m 755 /etc/apt/keyrings \
     ca-certificates \
     cmake \
     dialog \
+    direnv \
     dirmngr \
     erofs-utils \
     eza \
@@ -123,7 +124,7 @@ RUN mkdir -p -m 755 /etc/apt/keyrings \
     ; \
     setcap -r /usr/local/bin/vault || true
 
-ARG BAT_VERSION=0.26.1
+ARG BAT_VERSION=0.27.0
 ARG FNM_VERSION=1.39.0
 ARG GCX_VERSION=0.3.0
 ARG FNM_ARCH
