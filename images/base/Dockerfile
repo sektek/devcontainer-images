@@ -140,7 +140,7 @@ RUN FNM_ARCH=$([ "$TARGETARCH" = "arm64" ] && echo "arm64" || echo "linux") && e
     && wget https://github.com/grafana/gcx/releases/download/v${GCX_VERSION}/gcx_${GCX_VERSION}_linux_${TARGETARCH}.tar.gz \
     && tar -xzf gcx_${GCX_VERSION}_linux_${TARGETARCH}.tar.gz -C /usr/local/bin/ gcx \
     && rm gcx_${GCX_VERSION}_linux_${TARGETARCH}.tar.gz \
-    && npm install -g @anthropic-ai/claude-code \
+    && npm install -g @anthropic-ai/claude-code --allow-scripts=@anthropic-ai/claude-code \
     && npm install -g @github/copilot \
     && npm install -g @openai/codex \
     && curl -fsSL https://fnm.vercel.app/install | bash -s -- --skip-shell --install-dir /usr/local/bin
