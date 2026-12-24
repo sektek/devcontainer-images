@@ -51,6 +51,7 @@ RUN mkdir -p -m 755 /etc/apt/keyrings \
     dialog \
     direnv \
     dirmngr \
+    dnsutils \
     erofs-utils \
     eza \
     gawk \
@@ -71,7 +72,7 @@ RUN mkdir -p -m 755 /etc/apt/keyrings \
     manpages-dev \
     manpages-posix \
     manpages-posix-dev \
-    net-tools \
+    netcat-openbsd \
     pigz \
     postgresql-client \
     psmisc \
