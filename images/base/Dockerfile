@@ -79,6 +79,7 @@ RUN mkdir -p -m 755 /etc/apt/keyrings \
     redis-tools \
     ripgrep \
     socat \
+    sqlite3 \
     strace \
     sudo \
     telnet \
