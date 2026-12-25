@@ -5,6 +5,7 @@ ARG TOFU_VERSION=1.13-minimal
 
 FROM node:${NODE_VERSION} AS node-stage
 FROM python:${PYTHON_VERSION} AS python-stage
+FROM astral/uv:latest AS uv
 FROM grafana/logcli:latest AS logcli
 FROM grafana/mimirtool:latest AS mimirtool
 FROM grafana/tempo-cli:latest AS tempo-cli
@@ -29,6 +30,7 @@ COPY --from=duckdb-cli /duckdb /usr/local/bin/duckdb
 COPY --from=ngrok /bin/ngrok /usr/local/bin/ngrok
 
 COPY --from=python-stage /usr/local /usr/local
+COPY --from=uv /uv /uvx /usr/local/bin/
 
 COPY --from=tofu /usr/local/bin/tofu /usr/bin/tofu
 
