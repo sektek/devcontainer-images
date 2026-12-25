@@ -9,6 +9,7 @@ FROM astral/uv:latest AS uv
 FROM grafana/logcli:latest AS logcli
 FROM grafana/mimirtool:latest AS mimirtool
 FROM grafana/tempo-cli:latest AS tempo-cli
+FROM grafana/gcx:latest AS gcx
 FROM amazon/aws-cli AS aws-cli
 FROM hashicorp/vault:latest AS vault-cli
 FROM duckdb/duckdb:latest AS duckdb-cli
@@ -20,6 +21,7 @@ FROM buildpack-deps:${VARIANT}
 COPY --from=logcli /usr/bin/logcli /usr/bin/logcli
 COPY --from=mimirtool /bin/mimirtool /usr/bin/mimirtool
 COPY --from=tempo-cli /tempo-cli /usr/bin/tempo-cli
+COPY --from=gcx /usr/local/bin/gcx /usr/bin/gcx
 
 COPY --from=node-stage /usr/local /usr/local
 COPY --from=node-stage /opt /opt
@@ -130,7 +132,6 @@ RUN mkdir -p -m 755 /etc/apt/keyrings \
 
 ARG BAT_VERSION=0.27.0
 ARG FNM_VERSION=1.39.0
-ARG GCX_VERSION=1.11.0
 ARG FNM_ARCH
 ARG TARGETARCH
 
@@ -141,9 +142,6 @@ RUN FNM_ARCH=$([ "$TARGETARCH" = "arm64" ] && echo "arm64" || echo "linux") && e
     && wget https://github.com/Schniz/fnm/releases/download/v${FNM_VERSION}/fnm-${FNM_ARCH}.zip \
     && unzip fnm-${FNM_ARCH}.zip -d /usr/local/bin/ \
     && rm fnm-${FNM_ARCH}.zip \
-    && wget https://github.com/grafana/gcx/releases/download/v${GCX_VERSION}/gcx_${GCX_VERSION}_linux_${TARGETARCH}.tar.gz \
-    && tar -xzf gcx_${GCX_VERSION}_linux_${TARGETARCH}.tar.gz -C /usr/local/bin/ gcx \
-    && rm gcx_${GCX_VERSION}_linux_${TARGETARCH}.tar.gz \
     && npm install -g @anthropic-ai/claude-code --allow-scripts=@anthropic-ai/claude-code \
     && npm install -g @github/copilot \
     && npm install -g @openai/codex \
